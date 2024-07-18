@@ -1,12 +1,7 @@
-Welcome to the Assignment-on-Covid-for-AC584 wiki!
-title: "Analysing the impact of Covid-19"
-subtitle: "Analysing the effects of Covid-19 on Irish Healthcare and Life expectancy against Covid-19 impacts on other nations" 
-date: 2024-07-18
-author: "Godwill Njekwe"
-format: html
-theme: sandstone
-backgroundcolor: lightgrey
-toc: true
+
+Analysing the effects of Covid-19 on Irish Healthcare and Life expectancy against Covid-19 impacts on other nations" 
+2024-07-18
+Godwill Njekwe
 
 ---
 
@@ -24,87 +19,7 @@ Consequently, COVID-19 has led to social distancing, ***increased hospitalisatio
 ### Introduction of Covid-19 to Ireland
 The first confirmed case in Ireland was reported on the 26th of February 2020. Public health protocols were in place in Ireland before the first case was confirmed, however, they could not mitigate the rise of cases that occurred between March to July 2022. A task force was set up to respond to Covid-19 in Ireland and was led by Dr Holohan. Ireland’s coronavirus task force established travel restrictions, quarantine on travellers entering Ireland, lockdowns requiring social distancing and staying in bubbles with family or housemates, contact testing and mask mandates. 
 
-```{r message=FALSE}
-#| echo: false
-
-install.packages("tidyverse")
-install.packages("ggplot2")
-install.packages("maps")
-install.packages("lubridate")
-install.packages("astsa")
-install.packages("knitr")
-install.packages("printr")
-install.packages("plyr")
-install.packages("dplyr")
-install.packages("gridExtra")
-install.packages("reshape2")
-install.packages("readxl")
-install.packages("readr")
-install.packages("tibble")
-
-
-library(tidyverse)
-library(ggplot2)
-library(maps)
-library(lubridate)
-library(astsa)
-library(knitr)
-library(plyr)
-library(gridExtra)
-library(reshape2)
-library(readxl)
-library(readr)
-library(datasets)
-library(tibble)
-
-options(scipen = 999)
-
-```
-
-## Spread of Covid-19 
-### Response from government, businesses and society
-Governments worldwide introduced mitigation measures during the public health emergency, including travel restrictions, lockdowns, business restrictions and closures, workplace hazard controls, mask mandates, quarantines, testing systems, and contact tracing of the infected.
-The pandemic resulted in global recessions, widespread supply shortages, reduced pollution, and widespread closures of institutions and public areas. Telecommuting became common, and issues of discrimination, health equity, and public health versus individual rights were brought to the forefront. 
-Moreover, the mental health effects of the pandemic continue to linger, with persistent heightened anxiety and increased rates of individuals experiencing depression and loneliness. Covid-19 deepened economic strain on families and educational disparities, particularly affecting disadvantaged children who had less access to telecommunications and study space than their peers.
-Additionally, government support has prevented a substantial surge in unemployment, but long-term health conditions still prevent many individuals from returning to work, posing ongoing economic challenges.
-
-## Investigation Details
-To evaluate the impact of Covid-19 on the Irish economy, we will compare the Irish response to Covid-19 to eight other countries from four different continents. Our investigation includes five African nations which are Benin, Congo, Gabon, Sudan and Zimbabwe, two Asian nations which are Oman and South Korea, and one South American nation which is Uruguay.  
-
-However, we will only compare Ireland’s COVID-19 response to Oman, South Korea and Uruguay due to similarities in living standards, life expectancy (expected life expectancy of 75 years) and human development index scores (above 0.8 – Human Development Score).
-
-Our investigation showed that the Irish response to Coronavirus was successful and similar to other countries. However, we have determined differences in South Korea’s COVID-19 response and trends compared to Ireland and the other two nations this investigation focuses on analysing.
-
-Below is a world map showing the life expectancy of the countries we are investigating.
-
-## World Map showing Life Expectancy of Countries whose Coronavirus Response are being evaluated
-
-```{r message=FALSE}
-#| echo: false
-
-# World Map of Life Expectancy of Countries Being Evaluated
-
-world_map <- map_data("world")
-
-## Data for World Map
-country_data <- data.frame(
-  country = c("Benin", "Congo","Gabon", "Ireland", "Oman", "South Korea", "Sudan", "Urugray", "Zimbabwe"),
-  life_expectancy = c(62, 65, 66, 82, 78, 83, 65, 78,61))
-
-## Condition for World Map
-top_countries <- head(country_data[order(country_data$life_expectancy, decreasing = TRUE), ], 220)
-
-## Merge of Map data and Country Data                                   
-world_map_data <- merge(world_map, top_countries, by.x = "region", by.y = "country", all.x = TRUE)
-
-# World Map displaying life expectancy of the average citizen in countries relevant to report                                  
-ggplot() +
-  geom_polygon(data = world_map_data, aes(x = long, y = lat, group = group, fill = life_expectancy), color = "lightgrey") +
-  scale_fill_gradient(low = "red", high = "blue", name = "Life Expectancy") +
-  theme_void() +
-  labs(title = "Life Expectancy of Countries")
-
-```
+![Map on World Life Expectancy](https://github.com/user-attachments/assets/64431cb6-ca89-4bb0-b05d-97e599ea86fd)
 
 This world map shows the difference in expected life expectancy between the nations we evaluate.  The life expectancy of the number of deaths relative to a country's population differs between nations. 
 
@@ -116,59 +31,11 @@ However, South Korea encountered higher mortality rates in 2022 than Ireland, Om
 
 Below are tables depicting COVID-19 cases and deaths between 2020 to 2022. 
 
-## Bar Charts depicting Coronavirus Cases between 2020 to 2022
+![Covid Cases 2020](https://github.com/user-attachments/assets/7545b155-d217-423c-aea6-31505b5c69d0)
 
-```{r message=FALSE}
-#| echo: false
-
-# Bar Chart of COVID-19 cases between 2020 to 2020 in countries relevant to the report
-
-## Data for 2020 Bar Chat on COVID-19 Cases
-Countries <- c("Ireland", "Oman","South Korea", "Uruguay")
-Cases <- c(85176, 128290, 56855, 15848)
-
-## Bar Chart Data Frame
-Covid_case_bar_chart_2020 <- data.frame(Category = Countries, Value = Cases)
-
-# 2020 Bar Chart of COVID-19 Cases
-barplot(Covid_case_bar_chart_2020$Value, names.arg = Covid_case_bar_chart_2020$Category, col = "darkgreen", 
-        main = "Covid Cases in 2020", xlab = "Countries", ylab = "Cases", ylim = c(0,140000))
-
-## Data for 2021 Bar Chat on COVID-19 Cases
-Countries <- c("Ireland", "Oman","South Korea", "Uruguay")
-Cases <- c(610917, 176768, 554812, 390891)
-
-## Bar Chart Data Frame
-Covid_case_bar_chart_2021 <- data.frame(Category = Countries, Value = Cases)
-
-# 2021 Bar Chart of COVID-19 Cases
-barplot(Covid_case_bar_chart_2021$Value, names.arg = Covid_case_bar_chart_2021$Category, col = "darkgreen", 
-        main = "Covid Cases in 2021", xlab = "Countries", ylab = "Cases", ylim = c(0,700000)) 
-
-
-## Data for 2022 Bar Chat on COVID-19 Deaths
-Countries <- c("Ireland", "Oman","South Korea", "Uruguay")
-Cases <- c(993671, 94250, 28047388, 605249)
-
-## Bar Chart Data Frame
-Covid_case_bar_chart_2022 <- data.frame(Category = Countries, Value = Cases)
-
-# 2020 Bar Chart of COVID-19 death
-barplot(Covid_case_bar_chart_2022$Value, names.arg = Covid_case_bar_chart_2022$Category, col = "darkgreen", 
-        main = "Covid Cases in 2022", xlab = "Countries", ylab = "Cases", ylim = c(0,30000000))
-
-## Data for 2022 Bar Chat on COVID-19 Deaths - Excluding South Korea
-Countries <- c("Ireland", "Oman", "Uruguay")
-Cases <- c(993671, 94250, 605249)
-
-## Bar Chart Data Frame
-Covid_case_bar_chart_exc_SK_2022 <- data.frame(Category = Countries, Value = Cases)
-
-# 2020 Bar Chart of COVID-19 death - Excluding South Korea
-barplot(Covid_case_bar_chart_exc_SK_2022$Value, names.arg = Covid_case_bar_chart_exc_SK_2022$Category, col = "darkgreen", 
-        main = "Covid Cases in 2022 - Excluding South Korea", xlab = "Countries", ylab = "Cases", ylim = c(0,1000000))
-
-```
+![Covid Cases 2021](https://github.com/user-attachments/assets/116bc699-56b2-47ee-a0dc-ba5420eb91e6)
+![Covid Cases 2022](https://github.com/user-attachments/assets/8d56f69a-cf82-4856-aca9-4149dbfd1ab7)
+![Covid Cases 2022 exc SK](https://github.com/user-attachments/assets/dd73e2c9-2ac3-4109-bb82-12d2854824e9)
 
 These four bar charts reveal how many coronavirus cases that were recorded in Ireland, Oman, South Korea and Uruguay between 2020 to 2022. Oman is shown to experience the most cases in 2020 and this trend is reversed in 2021 and 2022. Ergo, Oman implemented the most effective measures to reduce the spread of COVID-19. Moreover, South Korea was the most effective at mitigating the spread of COVID-19 in 2020 as it has a population more than ten times the size of Ireland, Oman and Uruguay but less cases than Ireland and Oman.
 
@@ -194,60 +61,10 @@ After analysing the data further we came to deduce that covid cases were impacte
 
 We explore the relationship between population density and coronavirus through a scatterplot later in this investigation. Additionally, we use a timeseries to evaluate the relationship between coronavirus and weather, events and seasons.   
 
-## Bar Charts depicting Coronavirus Deaths between 2020 to 2022
-
-```{r message=FALSE}
-#| echo: false
-
-# Bar Chart of COVID-19 deaths between 2020 to 2020 in countries relevant to the report
-
-## Data for 2020 Bar Chat on COVID-19 Deaths
-Countries <- c("Ireland", "Oman","South Korea", "Uruguay")
-Deaths <- c(2230, 1491, 1520, 143)
-
-## Bar Chart Data Frame
-Covid_death_bar_chart_2020 <- data.frame(Category = Countries, Value = Deaths)
-
-# 2020 Bar Chart of COVID-19 death
-barplot(Covid_death_bar_chart_2020$Value, names.arg = Covid_death_bar_chart_2020$Category, col = "blue", 
-        main = "Covid Deaths in 2020", xlab = "Countries", ylab = "Deaths", ylim = c(0, 2500)) 
-
-
-## Data for 2021 Bar Chat on COVID-19 Deaths
-Countries <- c("Ireland", "Oman","South Korea", "Uruguay")
-Deaths <- c(3824, 2989, 4492, 6019)
-
-## Bar Chart Data Frame
-Covid_death_bar_chart_2021 <- data.frame(Category = Countries, Value = Deaths)
-
-# 2021 Bar Chart of COVID-19 death
-barplot(Covid_death_bar_chart_2021$Value, names.arg = Covid_death_bar_chart_2021$Category, col = "blue", 
-        main = "Covid Deaths in 2021", xlab = "Countries", ylab = "Deaths", ylim = c(0,7000))
-
-
-## Data for 2022 Bar Chat on COVID-19 Deaths
-Countries <- c("Ireland", "Oman","South Korea", "Uruguay")
-Deaths <- c(2383, 2989, 26582, 1400)
-
-## Bar Chart Data Frame
-Covid_death_bar_chart_2022 <- data.frame(Category = Countries, Value = Deaths)
-
-# 2022 Bar Chart of COVID-19 death
-barplot(Covid_death_bar_chart_2022$Value, names.arg = Covid_death_bar_chart_2022$Category, col = "blue", 
-        main = "Covid Deaths in 2022", xlab = "Countries", ylab = "Deaths", ylim = c(0,30000)) 
-
-## Data for 2022 Bar Chat on COVID-19 Deaths - Excluding South Korea
-Countries <- c("Ireland", "Oman", "Uruguay")
-Deaths <- c(2383, 2989, 1400)
-
-## Bar Chart Data Frame
-Covid_death_bar_chart_exc_SK_2022 <- data.frame(Category = Countries, Value = Deaths)
-
-# 2022 Bar Chart of COVID-19 death
-barplot(Covid_death_bar_chart_exc_SK_2022$Value, names.arg = Covid_death_bar_chart_exc_SK_2022$Category, col = "blue", 
-        main = "Covid Deaths in 2022 - Excluding South Korea", xlab = "Countries", ylab = "Deaths", ylim = c(0,3500))
-
-```
+![Covid Deaths 2020](https://github.com/user-attachments/assets/53037568-3f4e-424b-8d57-957531348fce)
+![Covid Deaths 2021](https://github.com/user-attachments/assets/f550caba-bdce-4b52-a503-381ff9882970)
+![Covid Deaths 2022](https://github.com/user-attachments/assets/3cb9a906-0cd4-4eda-96c6-309b9e66f716)
+![Covid Deaths 2022 exc SK](https://github.com/user-attachments/assets/98c87172-993b-454b-b697-a762478d67ad)
 
 These bar charts show general trends in COVID-19 response by nations which are deaths rose between 2020 to 2021 and start to decline in 2022 when COVID-19 vaccinations increased in availability, except for the previously explained exceptions which are South Korea.
 
@@ -267,36 +84,13 @@ We were able to conclude COVID-19 deths experienced peaks in winter and would ri
 
 This is illustrated below in our table and time series of coronavirus deaths in Ireland between 2020 to 2022.
 
+![TimeSeries 1](https://github.com/user-attachments/assets/50c6e13c-0b27-49fe-a401-0dec424c0f4d)
 
-## Time Series and Table of Monthly Coronavirus deaths in Ireland
-
-```{r message=FALSE}
-#| echo: false
-
-# Time Series of Monthly Coronavirus Deaths in Ireland
-
-## Data 
-Monthly_Covid_deaths_in_Ireland <- read_csv("Monthly Covid deaths in Ireland.csv")
-
-## Conditions for Timespan used in Line Chart 
-Monthly_Covid_deaths_in_Ireland <- ts(Monthly_Covid_deaths_in_Ireland,frequency = 12, start = c (2020, 1 ), end = c(2022, 12))
-
-# Time Series ploting the peaks and falls in Covid-19 Cases
-plot.ts(Monthly_Covid_deaths_in_Ireland)
-
-```
 
 Time Series shows the trends we concluded in relation COVID-19 deaths in Ireland. We have deduced that more restrictions should have been implemented in summer, autumn and winter. We believe less coronavirus deaths and cases would occur if restrictions were not lifted and reintroduced when the was surge in cases. Nonetheless, if COVID-19 restrictions implemented after a coronavirus surge were maintained throughout the year economic conditions would worsen and the mental health crisis intensified. Further research on the costs and benefits of preventing coronavirus deaths or increasing poverty and loneliness is recommended. 
 
-## Decomposition of Time Series to determine further trends
+![TimeSeries 2](https://github.com/user-attachments/assets/349e09ca-2b6f-4058-b5c3-44c43b409d2d)
 
-```{r message=FALSE}
-#| echo: false
-
-## Decomposition of Time Series to determine further trends
-Monthly_Covid_deaths_in_Ireland_Decomposed <- decompose(Monthly_Covid_deaths_in_Ireland)
-plot(Monthly_Covid_deaths_in_Ireland_Decomposed)
-```
 
 We decomposed our time series of monthly COVID-19 deaths in Ireland to expound on trends in coronavirus effects on Ireland and determine further trends. Our decomposition allowed us to determined Coronavirus deaths peaked in early 2020 and fell unto early 2021 and then rose. The general trend is a V-shape that portrays tht it was difficult to present COVID-19 deaths in Ireland in early 2020 but over time this changed, until Ireland began to reduce COVID-19 restrictions. 
 
@@ -304,14 +98,8 @@ Additionally, we illustrated the seasonal trends of COVID-19 which shows falls i
 
 ## Seasonal Time Series - Smoothed Time Series
 
-```{r message=FALSE}
-#| echo: false
+![TimeSeries 3](https://github.com/user-attachments/assets/e9c8446a-cffd-45d1-a2f0-34c85691405f)
 
-# Seasonal Time Series of Coronavirus Deaths in Ireland between 2020 to 2023
-Monthly_Covid_deaths_in_Ireland_Seasonal_Adj <- Monthly_Covid_deaths_in_Ireland_Decomposed$seasonal
-plot.ts(Monthly_Covid_deaths_in_Ireland_Seasonal_Adj)
-
-```
 
 As seen and explained before, COVID-19 deaths are seasonal and rise towards the end of the year in the build-up to Christmas (due to the cold of winter increasing the chance of flu and other sicknesses weakening individuals immune system).
 
@@ -321,30 +109,8 @@ Our results displayed in the scatterplots below.
 
 ## Scatterplot depicting the relantionship between population density and Coronavirus cases and deaths
 
-```{r message=FALSE}
-#| echo: false
-#| warning: false
-
-# Scatterplot investigating the relationship between Covid-19 Cases and Deaths due to Covid-19
-
-## Data
-Scatterplot_Covid_Data <- read_delim("Scatterplot Covid Data.csv", 
-                                     delim = ";", escape_double = FALSE, trim_ws = TRUE)
-
-# Scatterplots Investigating the relationship between Covid-19 Cases and Deaths - Colour Based on Pop. Density
-ggplot(Scatterplot_Covid_Data, aes(x = new_cases, y = new_deaths, color = country))+
-  geom_point() +
-  labs(x = 'Deaths due to Covid-19', y = 'Covid Cases-19', title = 'Scatterplot depicting the relationship between Covid-19 Cases and Death') +
-  geom_smooth(method = 'lm', se = FALSE)
-
-
-# Scatterplots Investigating the relationship between Covid-19 Cases and Deaths - Colour Based on Pop. Density
-ggplot(Scatterplot_Covid_Data, aes(x = new_cases, y = new_deaths, color = population_density))+
-  geom_point() +
-  labs(x = 'Deaths due to Covid-19', y = 'Covid-19 Cases', title = 'Scatterplot depicting the relationship between Covid-19 Cases and Death') +
-  geom_smooth(method = 'lm', se = FALSE)
-
-```
+![Scatterplot1](https://github.com/user-attachments/assets/541735c7-e3e8-4e8b-a581-14bf783093d8)
+![Scatterplot2](https://github.com/user-attachments/assets/ce184c80-7424-4b43-8f7e-6de2d2b3490d)
 
 We concluded that more population dense regions with high elderly population are at risk. This risk will be reduced after vaccinations, as illustrated in the COVID-19 cases bar charts and death bar charts showing increased COVID-19 cases but reduced COVID-19 deaths. However, the effect of vaccinations is less effective in countries which have large high urban population dense areas were surges in COVID-19 can spread very quickly without being detected. In additional, the age of individuals is likely to affect COVID-19 deaths illustrated by South Korea and Ireland experiencing more COVID-19 deaths and more COVID-19 deaths per person than other countries such as Oman and Uruguay.  
 
@@ -376,26 +142,5 @@ The Irish government reduced an unemployment crisis and mitigated a recession th
 
 Further Information and data utilised in this investigation is available on Git Hub.
 
-Thank you for your attention.
-
-Data: 
-
-In order -    World Map Data, 2020 COVID Cases Data (Bar Chart), 2021 COVID Cases Data (Bar Chart), 2022 COVID Cases Data (Bar Chart), 2020 COVID Cases Excluding South Korea Data (Bar Chart),2020 COVID Cases Data (Bar Chart), 2021 COVID Cases Data (Bar Chart), 2022 COVID Cases Data (Bar Chart), 2020 COVID Cases Excluding South Korea Data (Bar Chart), Monthly COVID Deaths (Time Series), Scatterplot Data
-              
+Thank you for your attention.              
            
-
-```{r message=FALSE}
-#| echo: false
-
-country_data
-Covid_death_bar_chart_2020
-Covid_death_bar_chart_2021
-Covid_case_bar_chart_2022
-Covid_case_bar_chart_exc_SK_2022
-Covid_death_bar_chart_2020
-Covid_death_bar_chart_2021
-Covid_death_bar_chart_2022
-Covid_death_bar_chart_exc_SK_2022
-Monthly_Covid_deaths_in_Ireland
-
-```
